@@ -12,9 +12,13 @@ class Hys < Formula
   def install
     ENV.prepend_path "PATH", formula_opt_bin("zig@0.17")
 
+    curl = Formula["curl"]
+
     system "zig", "build", "install",
            "--prefix", prefix,
-           "-Doptimize=ReleaseSafe"
+           "-Doptimize=ReleaseSafe",
+           "-Dcurl_include_path=#{curl.opt_include}",
+           "-Dcurl_lib_path=#{curl.opt_lib}"
   end
 
   test do
