@@ -36,9 +36,11 @@ jobs:
 
       - run: brew test-bot --only-setup
 
+      # brew style stalls on the Intel runner. Verify its install directly below.
       - run: brew test-bot --only-tap-syntax
+        if: matrix.os != 'macos-15-intel'
       - run: brew test-bot --only-formulae
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && matrix.os != 'macos-15-intel'
 
       - name: Verify Hys installs from source
         if: github.event_name == 'pull_request'
@@ -47,7 +49,7 @@ jobs:
           brew test paulilaaso/tap/hys
 
       - name: Upload bottles as artifact
-        if: always() && github.event_name == 'pull_request'
+        if: always() && github.event_name == 'pull_request' && matrix.os != 'macos-15-intel'
         uses: actions/upload-artifact@v4
         with:
           name: bottles_${{ matrix.os }}
