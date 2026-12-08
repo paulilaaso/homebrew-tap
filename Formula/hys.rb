@@ -6,11 +6,11 @@ class Hys < Formula
   license "MIT"
 
   depends_on "pkg-config" => :build
-  depends_on "zig@0.16" => :build
+  depends_on "zig@0.17" => :build
   depends_on "curl"
 
   def install
-    ENV.prepend_path "PATH", formula_opt_bin("zig@0.16")
+    ENV.prepend_path "PATH", formula_opt_bin("zig@0.17")
 
     system "zig", "build", "install",
            "--prefix", prefix,
