@@ -1,8 +1,8 @@
 class Hys < Formula
   desc "RSS Reader for Digital Minimalists"
   homepage "https://github.com/paulilaaso/hys"
-  url "https://github.com/paulilaaso/hys/archive/refs/tags/v0.3.1.tar.gz"
-  sha256 "a73f72e0c4ebd562082c1c90e8593b0466731a9b9b698bbd7b5ab5eb93edef18"
+  url "https://github.com/paulilaaso/hys/archive/refs/tags/v0.3.2.tar.gz"
+  sha256 "3bc3412dbadc60110c5fae75b4fdb52ae2b00bd8b05415559cb501429f7448bc"
   license "MIT"
 
   depends_on "pkg-config" => :build
